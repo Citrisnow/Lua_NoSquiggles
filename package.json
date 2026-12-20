@@ -1,0 +1,78 @@
+{
+  "name": "nosquiggles",
+  "displayName": "NoSquiggles",
+  "description": "Hide yellow warning squiggles and blue hint lines produced by lua-language-server for a clean, distraction-free Lua editing experience.",
+  "version": "0.1.0",
+  "publisher": "nosquiggles",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "lua",
+    "diagnostics",
+    "squiggles",
+    "warning",
+    "hint"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:lua",
+    "onCommand:nosquiggles.toggle"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "nosquiggles.toggle",
+        "title": "NoSquiggles: Toggle"
+      }
+    ],
+    "configuration": {
+      "title": "NoSquiggles",
+      "properties": {
+        "nosquiggles.autoEnable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically apply the NoSquiggles diagnostic filter when the extension activates."
+        },
+        "nosquiggles.level": {
+          "type": "string",
+          "enum": [
+            "onlyWarning",
+            "onlyHint",
+            "both"
+          ],
+          "default": "both",
+          "enumDescriptions": [
+            "Hide only warning (yellow) squiggles.",
+            "Hide only hint/info (blue) squiggles.",
+            "Hide both warning and hint/info squiggles."
+          ],
+          "description": "Which lua-language-server diagnostic severities should be hidden."
+        },
+        "nosquiggles.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the NoSquiggles state in the editor status bar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.4.0"
+  }
+}
